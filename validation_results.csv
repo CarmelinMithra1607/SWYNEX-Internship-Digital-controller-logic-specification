@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+V01,"Normal input: reset=0, enable=1, input_a=1, input_b=1",Valid input; output_y=1,Valid input; computed output_y=1,PASS,V01: formula evaluation returned 1; matches expected result.
+V02,Missing input: input_b is blank (synthetic validation case),Reject row as INVALID; do not calculate output,Rejected: missing input_b; output not calculated,PASS,V02: input validation detected blank input_b before logic evaluation.
+V03,Constraint violation: input_a=2 (synthetic validation case; allowed values are 0 or 1),Reject row as INVALID; do not calculate output,Rejected: input_a=2 is outside binary range; output not calculated,PASS,V03: binary-range validation detected input_a=2 before logic evaluation.
